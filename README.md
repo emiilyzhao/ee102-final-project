@@ -55,6 +55,18 @@ figures.py      # Generates spectrum, filter, and aliasing plots
 realtime.py     # Steps 1–6 live from the dongle → speaker output
 ```
 
+### Install
+
+```bash
+# system-level library required by pyrtlsdr (Mac)
+brew install librtlsdr
+
+# Python dependencies
+pip install -r requirements.txt
+```
+
+> **Windows/Linux:** install `librtlsdr` via your package manager or from the [rtl-sdr releases page](https://github.com/rtlsdrblog/rtl-sdr-blog/releases).
+
 ### Offline (from recorded data)
 
 ```bash
@@ -63,16 +75,9 @@ python demod.py      # produces check/*.wav
 python figures.py    # produces figs/*.png
 ```
 
-**Dependencies:** `numpy`, `scipy`, `matplotlib`
-
-```bash
-pip install numpy scipy matplotlib
-```
-
 ### Real-time (dongle plugged in)
 
 ```bash
-pip install pyrtlsdr sounddevice
 python realtime.py
 ```
 
