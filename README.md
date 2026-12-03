@@ -49,12 +49,13 @@ check/*.wav
 ## Script Structure
 
 ```
-process.py      # Steps 1–4: .u8 → baseband .npy
-demod.py        # Steps 5–6: .npy → .wav
+process.py      # Steps 1–4: .u8 → baseband .npy  (offline)
+demod.py        # Steps 5–6: .npy → .wav           (offline)
 figures.py      # Generates spectrum, filter, and aliasing plots
+realtime.py     # Steps 1–6 live from the dongle → speaker output
 ```
 
-### Running
+### Offline (from recorded data)
 
 ```bash
 python process.py    # produces baseband/*.npy  (~few minutes per recording)
@@ -66,6 +67,27 @@ python figures.py    # produces figs/*.png
 
 ```bash
 pip install numpy scipy matplotlib
+```
+
+### Real-time (dongle plugged in)
+
+```bash
+pip install pyrtlsdr sounddevice
+python realtime.py
+```
+
+Edit the top two lines of `realtime.py` to tune to any channel:
+
+```python
+CENTER_MHZ  = 135.00    # dongle center frequency
+CHANNEL_MHZ = 135.65    # channel to demodulate
+```
+
+The real-time pipeline is identical to the offline one — same frequency shift, same FIR filter, same AM envelope detection — but samples stream from the USB dongle via a callback instead of being read from a file, and audio goes directly to the speakers via `sounddevice`.
+
+If the dongle isn't detected on Mac, try:
+```bash
+sudo kextunload -b com.apple.driver.usb.serial
 ```
 
 ---
