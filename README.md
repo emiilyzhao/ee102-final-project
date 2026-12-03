@@ -55,6 +55,23 @@ figures.py      # Generates spectrum, filter, and aliasing plots
 realtime.py     # Steps 1–6 live from the dongle → speaker output
 ```
 
+### Quick Test (no dongle needed)
+
+```bash
+# generate a 30-second test clip from the full recording
+dd if=data/approach-002.u8 of=data/test.u8 bs=4800000 count=30
+
+# run the full pipeline on the clip and verify all steps pass
+python test.py
+
+# listen to the result
+afplay test_out/test_135.65.wav
+```
+
+Output goes to `test_out/` and includes a WAV file and a spectrum figure. With 30 seconds of the NorCal approach recording you should hear at least a few ATC transmissions.
+
+---
+
 ### Install
 
 ```bash
