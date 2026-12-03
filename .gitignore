@@ -1,0 +1,13 @@
+# Raw SDR captures (large binary files)
+data/*.u8
+
+# Generated baseband and audio outputs (reproducible from raw data)
+baseband/*.npy
+check/*.wav
+
+# macOS
+.DS_Store
+
+# Python
+__pycache__/
+*.pyc

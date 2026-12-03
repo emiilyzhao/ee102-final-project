@@ -1,0 +1,19 @@
+Date: 11/30/26
+Location: Via Ortega Garage 5th Floor, 37 deg 25' 42" N 122 deg 10' 36" W, 113ft elevation
+Weather: Overcast
+Antennae: RTL-SDR Blog V3 R860 RTL2832U 1PPM TCXO HF Bias Tee SMA with Dipole, pointed 281 deg W
+
+Start times:
+approach start Mon Nov 30 16:18:16 PST 2026 gain 40.2
+approach start Mon Nov 30 16:26:52 PST 2026 gain 29.7
+tower_ground start Mon Nov 30 16:41:32 PST 2026 gain 49.6
+tower_ground start Mon Nov 30 16:43:06 PST 2026 gain 49.6
+paloalto start Mon Nov 30 16:49:16 PST 2026 gain 29.7
+tower_ground start Mon Nov 30 16:59:11 PST 2026 gain 29.7
+
+Which run is in which file (added after checking the data):
+approach.u8                  16:26:52 run, gain 29.7, 10 min, center 135.0 MHz, 0% clipping
+tower_ground.u8              16:59:11 run, gain 29.7, 5 min, center 121.15 MHz, 0% clipping
+paloalto.u8                  16:49:16 run, gain 29.7, 5 min, center 119.1 MHz, 0% clipping
+tower_ground_g49_clipped.u8  16:43:06 run, gain 49.6, 5 min, center 121.15 MHz, 0.56% clipping (kept as a clipping example)
+The 16:18:16 (gain 40.2) and 16:41:32 runs were overwritten. All files: 2.4 MS/s, unsigned 8-bit I/Q, interleaved.
