@@ -109,7 +109,8 @@ def test_process_channel():
     baseband = process_channel(TEST_RAW, CENTER_HZ, CHANNEL_HZ)
     assert baseband.dtype == np.complex64
     duration = len(baseband) / FS_OUT
-    assert 4.5 < duration < 5.5, f"unexpected duration: {duration:.2f} s"
+    expected = os.path.getsize(TEST_RAW) / 2 / FS_RAW
+    assert abs(duration - expected) < 0.5, f"unexpected duration: {duration:.2f} s (expected {expected:.2f} s)"
     print(f"OK  ({len(baseband)} samples, {duration:.2f} s at {FS_OUT} Hz)")
     return baseband
 
