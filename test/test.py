@@ -1,17 +1,17 @@
 #!/usr/bin/env python3
 """
-test.py  —  Quick end-to-end pipeline test using data/test.u8
+test.py  —  Quick end-to-end pipeline test using test/test.u8
 
-Runs process → demod → figures on a 5-second clip of approach-002.u8
+Runs process → demod → figures on a short clip of approach-002.u8
 so you can verify the pipeline works without processing the full recordings.
 
-Output goes to test_out/ so it doesn't touch baseband/, check/, or figs/.
+Output goes to test/ so it doesn't touch baseband/, check/, or figs/.
 
 Usage:
-    python test.py
+    python test/test.py
 
 To regenerate test.u8 from the full recording:
-    dd if=data/approach-002.u8 of=data/test.u8 bs=4800000 count=5
+    dd if=data/approach-002.u8 of=test/test.u8 bs=4800000 count=30
 """
 
 import numpy as np
@@ -31,10 +31,10 @@ NTAPS       =     1_089
 CUTOFF_HZ   =    10_000
 KAISER_BETA =       8.0
 
-TEST_RAW    = "data/test.u8"
+TEST_RAW    = "test/test.u8"
 CENTER_HZ   = 135.00e6
 CHANNEL_HZ  = 135.65e6     # NorCal approach — most active channel
-OUT_DIR     = "test_out"
+OUT_DIR     = "test"
 
 # ── DSP (copied from process.py / demod.py) ───────────────────────────────────
 
@@ -175,7 +175,7 @@ def main():
     if not os.path.exists(TEST_RAW):
         print(f"ERROR: {TEST_RAW} not found.")
         print("Generate it with:")
-        print("  dd if=data/approach-002.u8 of=data/test.u8 bs=4800000 count=5")
+        print("  dd if=data/approach-002.u8 of=test/test.u8 bs=4800000 count=30")
         return
 
     os.makedirs(OUT_DIR, exist_ok=True)

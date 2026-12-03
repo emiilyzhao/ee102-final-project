@@ -1,8 +1,10 @@
 # Raw SDR captures (large binary files)
 data/*.u8
 
-# Test outputs
-test_out/
+# Test outputs (binary and generated)
+test/test.u8
+test/*.wav
+test/*.png
 
 # Generated baseband and audio outputs (reproducible from raw data)
 baseband/*.npy
