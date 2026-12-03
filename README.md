@@ -78,14 +78,13 @@ python figures.py    # produces figs/*.png
 ### Real-time (dongle plugged in)
 
 ```bash
-python realtime.py
-```
-
-Edit the top two lines of `realtime.py` to tune to any channel:
-
-```python
-CENTER_MHZ  = 135.00    # dongle center frequency
-CHANNEL_MHZ = 135.65    # channel to demodulate
+python realtime.py --channel approach     # NorCal approach
+python realtime.py --channel palo_atis    # Palo Alto ATIS (continuous broadcast)
+python realtime.py --channel sfo_tower    # SFO tower
+python realtime.py --channel sfo_ground   # SFO ground
+python realtime.py --channel palo_alto    # Palo Alto tower
+python realtime.py --freq 118.6           # tune to any frequency in MHz
+python realtime.py --list                 # show all named channels
 ```
 
 The real-time pipeline is identical to the offline one — same frequency shift, same FIR filter, same AM envelope detection — but samples stream from the USB dongle via a callback instead of being read from a file, and audio goes directly to the speakers via `sounddevice`.
